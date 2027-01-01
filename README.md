@@ -26,15 +26,21 @@ Open `assets/js/drive-links.js` and paste the Drive URL between the quotes, e.g.
 ```
 Every page with a matching key automatically shows a "📂 Open in Google Drive" button. No other edits needed.
 
-## Lesson check-off (My Progress)
-Every Reading / Grammar / Writing / Math / Explorer lesson cell on the week pages has a
-"mark done" button — plus Spelling (Mon intro + Thu test, 🔡 button in the Reading row) and
-Daily Vocabulary (one per day, in the Vocabulary row). 769 trackable items in total. Checked cells turn dark with a ✓ DONE badge. The **My Progress** page
-has three tabs — By Week, By Subject, By Unit — each row expands into a checkable inline
-checklist. Subject chips at the top turn subjects on/off: lessons stay visible on all plan
-pages, they just lose their check button and stop counting.
-Progress is stored in the browser's localStorage — per teacher, per computer, nothing uploaded.
-Clearing browser data (or switching devices) resets it.
+## Day view, search and check-off
+Week pages open on one school day (today, when the week is the current one). "Whole week" shows
+the full plan table, and the browser remembers which view a teacher last used.
+Each subject has a "Mark done" button (Spelling on Mon and Thu), 762 items in total.
+**My Progress** shows them by week, subject and unit. Progress is stored in the browser
+(localStorage): per teacher, per computer, nothing uploaded.
+
+Weeks 16-21 also show the new Unit 4 lessons, with slides, book pages and videos, from
+`assets/js/units.js`.
+
+After changing any page in `weeks/`, rebuild the data files:
+
+    python3 tools/build_site_data.py
+
+To load new unit lessons, add `--unit4 path/to/short-plans.json`.
 
 ## Structure
 - `index.html` — home: current-week banner (auto), search, unit + subject cards
